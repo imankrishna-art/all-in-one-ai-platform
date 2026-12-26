@@ -2,7 +2,7 @@ import type { AppSettings, ChatSession, ProviderId, UserProfile } from '../types
 
 const KEYS = {
   user: 'aio_ai_user_v1',
-  settings: 'aio_ai_settings_v1',
+  settings: 'aio_ai_settings_v2',
   apiKeys: 'aio_ai_api_keys_v1',
   selectedModels: 'aio_ai_selected_models_v1',
   chats: 'aio_ai_chats_v1',
@@ -13,9 +13,11 @@ const KEYS = {
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'light',
   fontSize: 'md',
+  fontFamily: 'sans',
   language: 'en',
   provider: 'openrouter',
   deepThink: false,
+  ollamaUrl: 'http://localhost:11434/v1',
 };
 
 function safeRead<T>(key: string, fallback: T): T {
@@ -32,7 +34,7 @@ function safeWrite<T>(key: string, value: T): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Ignore storage quota / privacy mode errors gracefully
+    // Ignore storage quota / privacy errors
   }
 }
 
@@ -68,11 +70,8 @@ export const storage = {
   setApiKey(provider: ProviderId, key: string): void {
     const current = storage.getApiKeys();
     const trimmed = key.trim();
-    if (!trimmed) {
-      delete current[provider];
-    } else {
-      current[provider] = trimmed;
-    }
+    if (!trimmed) delete current[provider];
+    else current[provider] = trimmed;
     safeWrite(KEYS.apiKeys, current);
   },
   clearApiKey(provider: ProviderId): void {

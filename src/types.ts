@@ -1,8 +1,25 @@
-export type ProviderId = 'openrouter' | 'huggingface' | 'nvidia';
+export type ProviderId =
+  | 'openrouter'
+  | 'pollinations'
+  | 'groq'
+  | 'gemini'
+  | 'nanogpt'
+  | 'vercel'
+  | 'requesty'
+  | 'together'
+  | 'cometapi'
+  | 'aimlapi'
+  | 'ollama'
+  | 'nvidia'
+  | 'huggingface';
+
+export type ProviderGroup = 'free' | 'gateway' | 'local' | 'optional';
 
 export type ThemeMode = 'light' | 'dark';
 
 export type FontSize = 'sm' | 'md' | 'lg';
+
+export type FontFamilyMode = 'sans' | 'serif';
 
 export type Language = 'en' | 'bn';
 
@@ -70,6 +87,10 @@ export interface ProviderMeta {
   id: ProviderId;
   name: string;
   shortName: string;
+  group: ProviderGroup;
+  requiresKey: boolean;
+  requiresCard: boolean;
+  modelCountLabel: string;
   baseUrl: string;
   modelsEndpoint: string;
   keyUrl: string;
@@ -83,7 +104,9 @@ export interface ProviderMeta {
 export interface AppSettings {
   theme: ThemeMode;
   fontSize: FontSize;
+  fontFamily: FontFamilyMode;
   language: Language;
   provider: ProviderId;
   deepThink: boolean;
+  ollamaUrl: string;
 }

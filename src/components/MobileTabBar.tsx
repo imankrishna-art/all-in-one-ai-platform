@@ -20,12 +20,13 @@ export function MobileTabBar({ activeTab, language, onSelect }: MobileTabBarProp
     { id: 'settings', label: t.mobileSettings, icon: Settings },
   ];
 
+  // Placed in normal flex flow (shrink-0) so it can NEVER overlap the composer on any mobile screen!
   return (
     <nav
       aria-label="Mobile navigation"
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-strong border-x-0 border-b-0 safe-pb shadow-[0_-6px_28px_rgba(15,23,42,0.06)] dark:shadow-[0_-8px_32px_rgba(0,0,0,0.45)]"
+      className="lg:hidden shrink-0 z-30 bg-white dark:bg-[#141418] border-t border-zinc-200 dark:border-zinc-800 safe-pb"
     >
-      <div className="grid grid-cols-4 px-2 pt-1.5 pb-1 gap-1">
+      <div className="grid grid-cols-4 px-1.5 pt-1 pb-0.5">
         {tabs.map(({ id, label, icon: Icon }) => {
           const active = activeTab === id;
           return (
@@ -33,14 +34,14 @@ export function MobileTabBar({ activeTab, language, onSelect }: MobileTabBarProp
               key={id}
               type="button"
               onClick={() => onSelect(id)}
-              className={`flex flex-col items-center justify-center gap-0.5 h-[50px] rounded-2xl transition active:scale-95 ${
+              className={`flex flex-col items-center justify-center gap-0.5 h-[44px] rounded-xl transition active:scale-95 ${
                 active
-                  ? 'bg-gradient-to-b from-indigo-500/[0.12] to-blue-500/[0.08] text-indigo-700 dark:from-indigo-400/20 dark:to-blue-400/15 dark:text-indigo-200'
-                  : 'text-zinc-600 dark:text-zinc-400'
+                  ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-950 dark:text-white'
+                  : 'text-zinc-500 dark:text-zinc-400'
               }`}
             >
-              <Icon className={`w-[20px] h-[20px] ${active ? 'stroke-[2.25]' : 'stroke-[1.75]'}`} />
-              <span className={`text-[11px] leading-tight whitespace-nowrap ${active ? 'font-bold' : 'font-medium'}`}>
+              <Icon className={`w-[18px] h-[18px] ${active ? 'stroke-[2.2]' : 'stroke-[1.75]'}`} />
+              <span className={`text-[10px] leading-none whitespace-nowrap ${active ? 'font-semibold' : 'font-medium'}`}>
                 {label}
               </span>
             </button>
@@ -48,18 +49,14 @@ export function MobileTabBar({ activeTab, language, onSelect }: MobileTabBarProp
         })}
       </div>
 
-      {/* Centered Developer Credit inside Bottom Dock — never clipped at 390px */}
-      <div className="flex items-center justify-center gap-1.5 pb-1.5 pt-0.5 text-[11px] text-zinc-600 dark:text-zinc-400 border-t border-black/[0.05] dark:border-white/[0.06]">
+      <div className="flex items-center justify-center gap-1 pb-1 text-[9.5px] text-zinc-500 dark:text-zinc-400">
         <img
           src="./logo-mark.png"
-          alt="ANKAN BERA"
-          className="w-4 h-4 rounded-full object-cover ring-1 ring-black/[0.06] shrink-0"
+          alt={APP_INFO.developer}
+          className="w-3.5 h-3.5 rounded-full object-cover shrink-0"
         />
         <span className="whitespace-nowrap">
-          {t.developedBy}{' '}
-          <strong className="tracking-[0.06em] font-bold text-zinc-900 dark:text-zinc-100">
-            {APP_INFO.developer}
-          </strong>
+          {t.developedBy} <strong className="text-zinc-800 dark:text-zinc-200">{APP_INFO.developer}</strong>
         </span>
       </div>
     </nav>

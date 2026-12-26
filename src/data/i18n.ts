@@ -62,6 +62,17 @@ export interface CopySet {
   light: string;
   dark: string;
   fontSizeLabel: string;
+  fontFamilyLabel: string;
+  fontSans: string;
+  fontSerif: string;
+  installTitle: string;
+  installSubtitle: string;
+  installNow: string;
+  installedAlready: string;
+  iosInstallHint: string;
+  openGithub: string;
+  noKeyReady: string;
+  ollamaUrlLabel: string;
   fontSm: string;
   fontMd: string;
   fontLg: string;
@@ -186,7 +197,18 @@ export const COPY: Record<Language, CopySet> = {
     themeLabel: 'Appearance Theme',
     light: 'Light',
     dark: 'Dark',
-    fontSizeLabel: 'Reading Font Size',
+    fontSizeLabel: 'Font Size',
+    fontFamilyLabel: 'Font Style',
+    fontSans: 'Clean Sans',
+    fontSerif: 'Editorial Serif',
+    installTitle: 'Install All in One AI App',
+    installSubtitle: 'Install as a lightweight standalone PWA for fast full-screen chat on mobile & desktop.',
+    installNow: 'Install App',
+    installedAlready: 'Already running as installed app',
+    iosInstallHint: 'On iPhone/iPad Safari: tap Share → Add to Home Screen.',
+    openGithub: 'View on GitHub',
+    noKeyReady: 'No API Key needed — ready to chat!',
+    ollamaUrlLabel: 'Ollama Base URL',
     fontSm: 'Small',
     fontMd: 'Medium',
     fontLg: 'Large',
@@ -310,6 +332,17 @@ export const COPY: Record<Language, CopySet> = {
     light: 'লাইট',
     dark: 'ডার্ক',
     fontSizeLabel: 'লেখার সাইজ',
+    fontFamilyLabel: 'ফন্ট স্টাইল',
+    fontSans: 'ক্লিন স্যান্স',
+    fontSerif: 'সেরিফ (বইয়ের মতো)',
+    installTitle: 'All in One AI অ্যাপ ইনস্টল করুন',
+    installSubtitle: 'মোবাইল ও ডেস্কটপে নেটিভ অ্যাপের মতো দ্রুত চালাতে PWA হিসেবে ইনস্টল করুন।',
+    installNow: 'অ্যাপ ইনস্টল করুন',
+    installedAlready: 'অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে',
+    iosInstallHint: 'iPhone/iPad Safari-তে: Share → Add to Home Screen ট্যাপ করুন।',
+    openGithub: 'GitHub-এ দেখুন',
+    noKeyReady: 'API Key ছাড়াই সরাসরি চ্যাট শুরু করতে পারবেন!',
+    ollamaUrlLabel: 'Ollama Base URL',
     fontSm: 'ছোট',
     fontMd: 'মাঝারি',
     fontLg: 'বড়',
