@@ -13,10 +13,13 @@ import {
   Menu,
   Mic,
   MicOff,
+  MoreHorizontal,
   Palette,
+  Plus,
   RefreshCw,
   Search,
   Send,
+  Sparkles,
   Square,
   ThumbsDown,
   ThumbsUp,
@@ -681,31 +684,33 @@ export default function App() {
       sub: t.quickCards.createSub,
       prompt: t.quickCards.createPrompt,
       icon: Lightbulb,
+      badgeClass: 'from-blue-500 to-indigo-600 shadow-blue-500/25',
     },
     {
       title: t.quickCards.codeTitle,
       sub: t.quickCards.codeSub,
       prompt: t.quickCards.codePrompt,
       icon: Code2,
+      badgeClass: 'from-pink-500 to-rose-500 shadow-pink-500/25',
     },
     {
       title: t.quickCards.designTitle,
       sub: t.quickCards.designSub,
       prompt: t.quickCards.designPrompt,
       icon: Palette,
+      badgeClass: 'from-cyan-400 to-sky-500 shadow-sky-500/25',
     },
     {
       title: t.quickCards.analyzeTitle,
       sub: t.quickCards.analyzeSub,
       prompt: t.quickCards.analyzePrompt,
       icon: BarChart3,
+      badgeClass: 'from-violet-500 to-purple-600 shadow-violet-500/25',
     },
   ];
 
   const userInitials = getInitials(user.name);
-  const pillLabel = activeModel
-    ? `${APP_INFO.modelPillBrand} • ${t.freeModels}`
-    : `${APP_INFO.modelPillBrand} • ${t.freeModels}`;
+  const pillLabel = `${APP_INFO.modelPillBrand} • ${t.freeModels}`;
 
   return (
     <div className="h-[100dvh] overflow-hidden app-backdrop flex text-zinc-900 dark:text-zinc-100">
@@ -732,16 +737,16 @@ export default function App() {
       {/* Right Workspace Column */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         {/* Top Bar */}
-        <header className="shrink-0 z-30 h-[58px] sm:h-[62px] glass-panel border-x-0 border-t-0 px-2.5 sm:px-5 flex items-center justify-between gap-2">
-          {/* Left: Mobile Hamburger + Desktop Search Pill */}
-          <div className="flex items-center gap-2 min-w-0 flex-auto lg:flex-1">
+        <header className="shrink-0 z-30 h-[62px] glass-panel border-x-0 border-t-0 px-3 sm:px-5 flex items-center justify-between gap-2">
+          {/* Left: Mobile Hamburger + Stacked Brand / Desktop Search Pill */}
+          <div className="flex items-center gap-2.5 min-w-0 flex-auto lg:flex-1">
             <button
               type="button"
               onClick={() => setSidebarMobileOpen(true)}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl hover:bg-black/[0.06] dark:hover:bg-white/[0.08] transition shrink-0"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/85 dark:bg-zinc-900/80 border border-black/[0.07] dark:border-white/[0.1] shadow-sm hover:bg-white transition shrink-0"
               aria-label="Open menu"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-[18px] h-[18px]" />
             </button>
 
             <button
@@ -758,17 +763,26 @@ export default function App() {
               </kbd>
             </button>
 
-            {/* Mobile Logo + Title */}
-            <div className="lg:hidden flex items-center gap-2 min-w-0">
+            {/* Mobile Logo + 2-Line Stacked Brand Title (matches reference!) */}
+            <button
+              type="button"
+              onClick={handleNewChat}
+              className="lg:hidden flex items-center gap-2 min-w-0 text-left"
+            >
               <img
                 src="./logo-mark.png"
-                alt="Logo"
-                className="w-7 h-7 rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/[0.12] shrink-0"
+                alt="All in One AI Platform"
+                className="w-8 h-8 rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/[0.12] shrink-0"
               />
-              <span className="text-[14px] font-bold tracking-tight truncate">
-                {APP_INFO.shortName}
-              </span>
-            </div>
+              <div className="leading-[1.08] min-w-0">
+                <div className="text-[15px] font-bold tracking-tight text-zinc-950 dark:text-white whitespace-nowrap">
+                  All in One
+                </div>
+                <div className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+                  AI Platform
+                </div>
+              </div>
+            </button>
           </div>
 
           {/* Center Title (Desktop) */}
@@ -783,32 +797,23 @@ export default function App() {
             </span>
           </div>
 
-          {/* Right: Black GET APP button + User Avatar */}
-          <div className="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 lg:flex-1">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl hover:bg-black/[0.06] dark:hover:bg-white/[0.08] transition shrink-0"
-              aria-label={t.searchChats}
-            >
-              <Search className="w-4 h-4" />
-            </button>
-
+          {/* Right: Black GET APP pill + Avatar */}
+          <div className="flex items-center justify-end gap-2 shrink-0 lg:flex-1">
             <a
               href={APP_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary inline-flex items-center gap-1 h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full text-[10.5px] sm:text-[11px] font-bold tracking-wider uppercase shrink-0"
+              className="btn-primary inline-flex items-center gap-1 h-8 sm:h-9 px-3 sm:px-3.5 rounded-full text-[11px] font-bold tracking-wider uppercase shrink-0 whitespace-nowrap"
             >
               <span>{t.getApp}</span>
-              <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <ArrowUpRight className="w-3 h-3 hidden sm:inline" />
             </a>
 
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
               title={`${user.name} (${user.email})`}
-              className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-bold shadow-sm hover:scale-105 transition shrink-0"
+              className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-blue-500 via-violet-500 to-pink-500 lg:bg-none lg:bg-zinc-900 text-white lg:dark:bg-zinc-100 lg:dark:text-zinc-900 text-[11px] sm:text-xs font-bold shadow-sm hover:scale-105 transition shrink-0"
               aria-label={t.settings}
             >
               {userInitials}
@@ -818,7 +823,7 @@ export default function App() {
 
         {/* Main Scrollable Content */}
         {activeView === 'about' ? (
-          <main className="flex-1 min-h-0 overflow-y-auto custom-scroll pb-[68px] lg:pb-0">
+          <main className="flex-1 min-h-0 overflow-y-auto custom-scroll pb-[108px] lg:pb-0">
             <AboutView language={settings.language} onBack={() => setActiveView('chat')} />
           </main>
         ) : (
@@ -827,11 +832,12 @@ export default function App() {
               ref={scrollContainerRef}
               className="flex-1 min-h-0 overflow-y-auto custom-scroll"
             >
-              <div className="max-w-[820px] mx-auto px-3.5 sm:px-6 pt-4 sm:pt-7 pb-6">
+              <div className="max-w-[820px] mx-auto px-3.5 sm:px-6 pt-4 sm:pt-7 pb-5">
                 {!activeChat || activeChat.messages.length === 0 ? (
                   /* Hero Home Empty State */
-                  <div className="min-h-[46vh] lg:min-h-[54vh] flex flex-col items-center justify-center text-center animate-fade-up">
-                    <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden shadow-md ring-1 ring-black/[0.08] dark:ring-white/[0.14] bg-white mb-3.5 sm:mb-5">
+                  <div className="min-h-[46vh] lg:min-h-[54vh] flex flex-col items-center justify-center text-center animate-fade-up py-2 sm:py-0">
+                    {/* Desktop Orb Emblem */}
+                    <div className="hidden lg:block w-24 h-24 rounded-full overflow-hidden shadow-md ring-1 ring-black/[0.08] dark:ring-white/[0.14] bg-white mb-5">
                       <img
                         src="./logo-mark.png"
                         alt={APP_INFO.platformName}
@@ -839,63 +845,97 @@ export default function App() {
                       />
                     </div>
 
-                    <div className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400 mb-1.5 sm:mb-2">
-                      {t.heroEyebrow}
+                    {/* Glass Eyebrow Pill */}
+                    <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 dark:bg-zinc-900/70 border border-black/[0.06] dark:border-white/[0.1] shadow-sm text-[11.5px] font-medium text-indigo-700 dark:text-indigo-300 mb-3">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>{t.heroEyebrow}</span>
                     </div>
 
-                    <h1 className="text-[24px] sm:text-[40px] font-bold tracking-[-0.025em] leading-[1.16] text-zinc-950 dark:text-white px-2">
+                    {/* Mobile 2-line Headline with Gradient Highlight (matches Reference Image 1!) */}
+                    <h1 className="lg:hidden text-[31px] leading-[1.12] font-semibold tracking-[-0.025em] text-zinc-950 dark:text-white px-1">
+                      <span className="block">{settings.language === 'bn' ? 'নমস্কার, আমি আপনার' : 'Hello, I am your'}</span>
+                      <span className="block text-brand-gradient font-bold mt-0.5">
+                        {APP_INFO.shortName}
+                      </span>
+                    </h1>
+                    {/* Desktop Editorial Headline */}
+                    <h1 className="hidden lg:block text-[40px] font-bold tracking-[-0.025em] leading-[1.15] text-zinc-950 dark:text-white">
                       {t.heroTitle}
                     </h1>
-                    <p className="text-[16px] sm:text-[22px] text-zinc-600 dark:text-zinc-400 mt-1 font-normal">
+
+                    <p className="text-[17px] sm:text-[21px] text-zinc-700 dark:text-zinc-300 mt-1.5 font-normal">
                       {t.heroSubtitle}
                     </p>
 
-                    {/* 4 Quick Action Cards (Create / Code / Design / Analyze) — 2x2 on mobile, 4-col on desktop */}
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 w-full mt-5 sm:mt-8 text-left">
-                      {quickCards.map(({ title, sub, prompt, icon: Icon }) => (
+                    {/* 2x2 Quick Action Cards (Mobile) / 4-col (Desktop) */}
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 w-full mt-6 sm:mt-8">
+                      {quickCards.map(({ title, sub, prompt, icon: Icon, badgeClass }) => (
                         <button
                           key={title}
                           type="button"
                           onClick={() => void triggerSend(prompt)}
-                          className="glass-card glass-gloss rounded-2xl p-3 sm:p-4 hover:-translate-y-0.5 transition-all duration-200 ease-spring group flex flex-col gap-2"
+                          className="glass-card glass-gloss rounded-[20px] p-3.5 sm:p-4 hover:-translate-y-0.5 transition-all duration-200 ease-spring group flex flex-col justify-between min-h-[126px] sm:min-h-[138px] text-left"
                         >
-                          <div className="flex items-center justify-between">
-                            <span className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-black text-white dark:bg-white dark:text-black shadow-sm">
-                              <Icon className="w-4 h-4" />
+                          <div className="flex items-start justify-between">
+                            <span
+                              className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br ${badgeClass} lg:bg-none lg:bg-black lg:dark:bg-white text-white lg:dark:text-black shadow-md lg:shadow-sm`}
+                            >
+                              <Icon className="w-[18px] h-[18px]" />
                             </span>
-                            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-400 transition-transform group-hover:translate-x-0.5" />
+                            <ArrowRight className="hidden lg:block w-4 h-4 text-zinc-400 transition-transform group-hover:translate-x-0.5" />
                           </div>
-                          <div>
-                            <div className="text-[13.5px] sm:text-sm font-bold text-zinc-950 dark:text-white">
-                              {title}
+                          <div className="mt-2.5 flex items-end justify-between gap-1.5">
+                            <div className="min-w-0">
+                              <div className="text-[15.5px] sm:text-[14.5px] font-bold text-zinc-950 dark:text-white leading-tight">
+                                {title}
+                              </div>
+                              <div className="text-[11.5px] sm:text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-snug">
+                                {sub}
+                              </div>
                             </div>
-                            <div className="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
-                              {sub}
-                            </div>
+                            <span className="lg:hidden inline-flex items-center justify-center w-6 h-6 rounded-full bg-black/[0.045] dark:bg-white/[0.09] text-zinc-600 dark:text-zinc-300 shrink-0">
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </span>
                           </div>
                         </button>
                       ))}
                     </div>
 
-                    {/* Quick Preview Chips for Sample Chats */}
+                    {/* Quick Preview Chips — clean 2-pill row on mobile (matches Reference Image 1!) */}
                     {chats.length > 0 && (
-                      <div className="mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-                        {chats.slice(0, 3).map((sample) => (
+                      <div className="mt-5 sm:mt-7 w-full flex items-center justify-center gap-2 overflow-x-auto custom-scroll pb-1">
+                        {chats.slice(0, 2).map((sample, i) => (
                           <button
                             key={sample.id}
                             type="button"
                             onClick={() => handleSelectChat(sample.id)}
-                            className="px-3 py-1.5 rounded-full text-[11.5px] sm:text-xs font-medium bg-black/[0.04] dark:bg-white/[0.07] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] border border-black/[0.06] dark:border-white/[0.09] transition"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-semibold bg-white/85 dark:bg-zinc-900/75 hover:bg-white dark:hover:bg-zinc-800 border border-black/[0.07] dark:border-white/[0.1] shadow-sm transition whitespace-nowrap shrink-0"
                           >
-                            {sample.title}
+                            {i === 0 ? (
+                              <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                            ) : (
+                              <Palette className="w-3.5 h-3.5 text-pink-500 shrink-0" />
+                            )}
+                            <span>{sample.title}</span>
+                            <ArrowRight className="w-3 h-3 text-zinc-400" />
                           </button>
                         ))}
+                        {chats[2] && (
+                          <button
+                            type="button"
+                            onClick={() => handleSelectChat(chats[2].id)}
+                            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-semibold bg-white/85 dark:bg-zinc-900/75 hover:bg-white dark:hover:bg-zinc-800 border border-black/[0.07] dark:border-white/[0.1] shadow-sm transition whitespace-nowrap shrink-0"
+                          >
+                            <span>{chats[2].title}</span>
+                            <ArrowRight className="w-3 h-3 text-zinc-400" />
+                          </button>
+                        )}
                       </div>
                     )}
                   </div>
                 ) : (
                   /* Active Conversation Messages */
-                  <div className="space-y-5">
+                  <div className="space-y-4 sm:space-y-5">
                     {activeChat.messages.map((msg, idx) => {
                       if (msg.role === 'user') {
                         return (
@@ -903,29 +943,29 @@ export default function App() {
                             key={msg.id}
                             className="flex items-end justify-end gap-2.5 animate-fade-up"
                           >
-                            <div className="max-w-[85%] sm:max-w-[74%]">
-                              <div className="rounded-[22px] rounded-br-md bg-[#111111] text-white dark:bg-zinc-100 dark:text-zinc-950 px-4 sm:px-5 py-3 shadow-sm text-[0.96rem] leading-relaxed whitespace-pre-wrap break-words">
-                                {msg.content}
-                              </div>
-                              <div className="flex items-center justify-end gap-2 mt-1 px-1 text-[11px] text-zinc-400">
-                                <span>{formatTime(msg.timestamp)}</span>
-                                <button
-                                  type="button"
-                                  onClick={() => handleCopyMessage(msg.id, msg.content)}
-                                  className="hover:text-zinc-700 dark:hover:text-zinc-200 transition"
-                                  title={t.copy}
-                                  aria-label={t.copy}
-                                >
-                                  {copiedMsgId === msg.id ? (
-                                    <Check className="w-3 h-3 text-emerald-500" />
-                                  ) : (
-                                    <Copy className="w-3 h-3" />
-                                  )}
-                                </button>
+                            <div className="max-w-[88%] sm:max-w-[74%]">
+                              <div className="rounded-[20px] rounded-br-md bg-[#111318] text-white dark:bg-zinc-100 dark:text-zinc-950 px-4 sm:px-5 pt-3 pb-2.5 shadow-sm text-[14.5px] sm:text-[0.96rem] leading-relaxed whitespace-pre-wrap break-words">
+                                <div>{msg.content}</div>
+                                <div className="flex items-center justify-end gap-2 mt-1.5 text-[10.5px] text-white/65 dark:text-zinc-500">
+                                  <span>{formatTime(msg.timestamp)}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopyMessage(msg.id, msg.content)}
+                                    className="hover:text-white dark:hover:text-zinc-900 transition"
+                                    title={t.copy}
+                                    aria-label={t.copy}
+                                  >
+                                    {copiedMsgId === msg.id ? (
+                                      <Check className="w-3 h-3 text-emerald-400" />
+                                    ) : (
+                                      <Copy className="w-3 h-3" />
+                                    )}
+                                  </button>
+                                </div>
                               </div>
                             </div>
 
-                            <div className="hidden sm:flex w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-bold items-center justify-center shrink-0 mb-5">
+                            <div className="hidden sm:flex w-8 h-8 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-bold items-center justify-center shrink-0 mb-1">
                               {userInitials}
                             </div>
                           </div>
@@ -941,7 +981,7 @@ export default function App() {
                             <img
                               src="./logo-mark.png"
                               alt="AI"
-                              className="w-8 h-8 rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/[0.14] shrink-0 mt-1"
+                              className="hidden sm:block w-8 h-8 rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/[0.14] shrink-0 mt-1"
                             />
                             <div className="flex-1 min-w-0 rounded-2xl border border-amber-300/70 dark:border-amber-700/60 bg-amber-50/90 dark:bg-amber-950/40 p-4 text-sm text-amber-950 dark:text-amber-100 space-y-3">
                               <MarkdownRenderer
@@ -971,36 +1011,45 @@ export default function App() {
                         );
                       }
 
-                      // Assistant Message Card (White glass card on Light, Obsidian card on Dark)
+                      // Assistant Message Card — Header, Markdown/Code/Chart/Table, Actions & Disclaimer INSIDE card (matches Reference Image 2!)
                       const isWaitingFirstToken = !msg.content && isGenerating;
                       return (
                         <div
                           key={msg.id}
-                          className="flex items-start gap-2.5 sm:gap-3 animate-fade-up"
+                          className="flex items-start gap-3 animate-fade-up"
                         >
                           <img
                             src="./logo-mark.png"
                             alt={APP_INFO.shortName}
-                            className="w-8 h-8 rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/[0.14] shrink-0 mt-1"
+                            className="hidden lg:block w-8 h-8 rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/[0.14] shrink-0 mt-1"
                           />
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center flex-wrap gap-2 mb-1.5">
-                              <span className="text-sm font-bold text-zinc-950 dark:text-white">
-                                {APP_INFO.shortName}
-                              </span>
-                              {msg.modelName && (
-                                <span className="px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.09] text-[10.5px] font-medium text-zinc-600 dark:text-zinc-300">
-                                  {msg.modelName}
-                                </span>
-                              )}
-                              {msg.isSample && (
-                                <span className="px-2 py-0.5 rounded-full border border-black/[0.1] dark:border-white/[0.14] text-[10px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                                  {t.sampleBadge}
-                                </span>
-                              )}
-                            </div>
+                            <div className="glass-card glass-gloss rounded-[22px] p-4 sm:p-5 overflow-hidden">
+                              {/* Card Header */}
+                              <div className="flex items-center justify-between gap-2 mb-3">
+                                <div className="flex items-center gap-2 min-w-0 flex-wrap">
+                                  <img
+                                    src="./logo-mark.png"
+                                    alt={APP_INFO.shortName}
+                                    className="lg:hidden w-7 h-7 rounded-full object-cover ring-1 ring-black/[0.08] dark:ring-white/[0.14] shrink-0"
+                                  />
+                                  <span className="text-[14.5px] font-bold text-zinc-950 dark:text-white whitespace-nowrap">
+                                    {APP_INFO.shortName}
+                                  </span>
+                                  {msg.modelName && (
+                                    <span className="px-2 py-0.5 rounded-md bg-indigo-500/[0.09] dark:bg-indigo-400/15 text-[10.5px] font-semibold text-indigo-700 dark:text-indigo-200 whitespace-nowrap">
+                                      {msg.modelName}
+                                    </span>
+                                  )}
+                                  {msg.isSample && (
+                                    <span className="px-2 py-0.5 rounded-md border border-black/[0.1] dark:border-white/[0.14] text-[10px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                                      {t.sampleBadge}
+                                    </span>
+                                  )}
+                                </div>
+                                <MoreHorizontal className="w-4 h-4 text-zinc-400 shrink-0" />
+                              </div>
 
-                            <div className="glass-card glass-gloss rounded-[22px] rounded-tl-md p-4 sm:p-5 overflow-hidden">
                               {isWaitingFirstToken ? (
                                 <div className="space-y-3 py-1" aria-label="Thinking">
                                   <div className="flex items-center gap-1.5">
@@ -1024,88 +1073,118 @@ export default function App() {
                                   language={settings.language}
                                 />
                               )}
+
+                              {/* Reply micro-actions INSIDE card bottom */}
+                              {msg.content && (
+                                <div className="mt-3 pt-2.5 border-t border-black/[0.06] dark:border-white/[0.08] space-y-1.5">
+                                  <div className="flex items-center justify-between gap-2 text-zinc-500 dark:text-zinc-400">
+                                    <div className="flex items-center gap-0.5 sm:gap-1">
+                                      <button
+                                        type="button"
+                                        onClick={() => handleCopyMessage(msg.id, msg.content)}
+                                        className="inline-flex items-center gap-1 p-1.5 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-xs transition"
+                                        title={t.copy}
+                                        aria-label={t.copy}
+                                      >
+                                        {copiedMsgId === msg.id ? (
+                                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                        ) : (
+                                          <Copy className="w-3.5 h-3.5" />
+                                        )}
+                                      </button>
+
+                                      <button
+                                        type="button"
+                                        onClick={() => handleFeedback(msg.id, 'up')}
+                                        className={`p-1.5 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition ${
+                                          msg.feedback === 'up'
+                                            ? 'text-zinc-950 dark:text-white bg-black/[0.07] dark:bg-white/[0.12]'
+                                            : ''
+                                        }`}
+                                        aria-label="Thumbs up"
+                                      >
+                                        <ThumbsUp className="w-3.5 h-3.5" />
+                                      </button>
+
+                                      <button
+                                        type="button"
+                                        onClick={() => handleFeedback(msg.id, 'down')}
+                                        className={`p-1.5 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition ${
+                                          msg.feedback === 'down'
+                                            ? 'text-zinc-950 dark:text-white bg-black/[0.07] dark:bg-white/[0.12]'
+                                            : ''
+                                        }`}
+                                        aria-label="Thumbs down"
+                                      >
+                                        <ThumbsDown className="w-3.5 h-3.5" />
+                                      </button>
+
+                                      <button
+                                        type="button"
+                                        onClick={() => handleRegenerate(idx)}
+                                        disabled={isGenerating}
+                                        className="p-1.5 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition disabled:opacity-40"
+                                        title={t.regenerate}
+                                        aria-label={t.regenerate}
+                                      >
+                                        <RefreshCw className="w-3.5 h-3.5" />
+                                      </button>
+                                    </div>
+
+                                    <button
+                                      type="button"
+                                      onClick={() => handleReadAloud(msg.id, msg.content)}
+                                      className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-xs font-medium transition whitespace-nowrap"
+                                    >
+                                      {speakingMsgId === msg.id ? (
+                                        <>
+                                          <VolumeX className="w-3.5 h-3.5" />
+                                          <span>{t.stopReading}</span>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <Volume2 className="w-3.5 h-3.5" />
+                                          <span>{t.readAloud}</span>
+                                        </>
+                                      )}
+                                    </button>
+                                  </div>
+                                  <div className="text-[10.5px] text-zinc-400 dark:text-zinc-500">
+                                    {APP_INFO.shortName} can make mistakes. Check important info.
+                                  </div>
+                                </div>
+                              )}
                             </div>
-
-                            {/* Reply micro-actions */}
-                            {msg.content && (
-                              <div className="flex flex-wrap items-center gap-1 mt-1.5 px-1 text-zinc-500 dark:text-zinc-400">
-                                <button
-                                  type="button"
-                                  onClick={() => handleCopyMessage(msg.id, msg.content)}
-                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-xs transition"
-                                >
-                                  {copiedMsgId === msg.id ? (
-                                    <>
-                                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                                      <span className="text-emerald-600">{t.copied}</span>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Copy className="w-3.5 h-3.5" />
-                                      <span className="hidden sm:inline">{t.copy}</span>
-                                    </>
-                                  )}
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => handleFeedback(msg.id, 'up')}
-                                  className={`p-1.5 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition ${
-                                    msg.feedback === 'up'
-                                      ? 'text-zinc-950 dark:text-white bg-black/[0.07] dark:bg-white/[0.12]'
-                                      : ''
-                                  }`}
-                                  aria-label="Thumbs up"
-                                >
-                                  <ThumbsUp className="w-3.5 h-3.5" />
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => handleFeedback(msg.id, 'down')}
-                                  className={`p-1.5 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition ${
-                                    msg.feedback === 'down'
-                                      ? 'text-zinc-950 dark:text-white bg-black/[0.07] dark:bg-white/[0.12]'
-                                      : ''
-                                  }`}
-                                  aria-label="Thumbs down"
-                                >
-                                  <ThumbsDown className="w-3.5 h-3.5" />
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => handleRegenerate(idx)}
-                                  disabled={isGenerating}
-                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-xs transition disabled:opacity-40"
-                                  title={t.regenerate}
-                                >
-                                  <RefreshCw className="w-3.5 h-3.5" />
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => handleReadAloud(msg.id, msg.content)}
-                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-xs transition"
-                                >
-                                  {speakingMsgId === msg.id ? (
-                                    <>
-                                      <VolumeX className="w-3.5 h-3.5" />
-                                      <span>{t.stopReading}</span>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Volume2 className="w-3.5 h-3.5" />
-                                      <span className="hidden sm:inline">{t.readAloud}</span>
-                                    </>
-                                  )}
-                                </button>
-                              </div>
-                            )}
                           </div>
                         </div>
                       );
                     })}
+
+                    {/* Quick follow-up chips inside Mobile chat (matches Reference Image 2!) */}
+                    {chats.length > 1 && (
+                      <div className="lg:hidden flex items-center gap-2 overflow-x-auto table-scroll-wrap custom-scroll pt-1 pb-1">
+                        {chats
+                          .filter((c) => c.id !== activeChat.id)
+                          .slice(0, 2)
+                          .map((item, i) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => handleSelectChat(item.id)}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 dark:bg-zinc-900/75 border border-black/[0.07] dark:border-white/[0.1] shadow-sm text-[11.5px] font-medium whitespace-nowrap shrink-0"
+                            >
+                              {i === 0 ? (
+                                <Lightbulb className="w-3.5 h-3.5 text-indigo-500" />
+                              ) : (
+                                <Code2 className="w-3.5 h-3.5 text-pink-500" />
+                              )}
+                              <span>{item.title}</span>
+                              <ArrowRight className="w-3 h-3 text-zinc-400" />
+                            </button>
+                          ))}
+                      </div>
+                    )}
+
                     <div ref={scrollEndRef} />
                   </div>
                 )}
@@ -1113,7 +1192,7 @@ export default function App() {
             </div>
 
             {/* Bottom Composer + Model Pill + Developer Footer */}
-            <div className="shrink-0 z-20 px-3 sm:px-6 pt-2 pb-[70px] lg:pb-3 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)] to-transparent border-t border-black/[0.04] dark:border-white/[0.05]">
+            <div className="shrink-0 z-20 px-3 sm:px-6 pt-2 pb-[104px] lg:pb-3 bg-gradient-to-t from-[#f8f9fc] via-[#f8f9fc]/95 to-transparent dark:from-[#0b0b0c] dark:via-[#0b0b0c]/95">
               <div className="max-w-[820px] mx-auto">
                 {/* Voice status toast */}
                 {(isListening || voiceToast) && (
@@ -1127,54 +1206,72 @@ export default function App() {
                   </div>
                 )}
 
-                {/* Main Input Capsule */}
+                {/* Main Input Row: White Pill + Separate Circular Send Button (matches References 1 & 2!) */}
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
                     void triggerSend();
                   }}
-                  className="glass-strong glass-gloss rounded-[24px] p-2 pl-4 sm:pl-5 flex items-end gap-2 shadow-[0_10px_35px_rgba(0,0,0,0.07)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.45)] focus-within:ring-2 focus-within:ring-black/15 dark:focus-within:ring-white/20 transition"
+                  className="flex items-end gap-2"
                 >
-                  <textarea
-                    ref={textareaRef}
-                    rows={1}
-                    maxLength={4000}
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !e.shiftKey) {
-                        e.preventDefault();
-                        void triggerSend();
-                      }
-                    }}
-                    placeholder={t.inputPlaceholder}
-                    className="flex-1 bg-transparent py-2.5 text-[15.5px] leading-snug resize-none max-h-[160px] focus:outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
-                  />
-
-                  {/* Mic / Voice Button */}
-                  <button
-                    type="button"
-                    onClick={toggleVoiceInput}
-                    className={`relative shrink-0 w-11 h-11 rounded-full flex items-center justify-center transition active:scale-95 ${
-                      isListening
-                        ? 'bg-red-600 text-white'
-                        : 'hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-zinc-700 dark:text-zinc-200'
-                    }`}
-                    title={isListening ? t.stopReading : 'Voice Input'}
-                    aria-label={isListening ? t.stopReading : 'Voice Input'}
-                  >
-                    {isListening && (
-                      <span className="absolute inset-0 rounded-full border-2 border-red-500 animate-pulse-ring" />
+                  <div className="flex-1 min-w-0 glass-strong glass-gloss rounded-[26px] pl-3 sm:pl-4 pr-1.5 py-1.5 flex items-end gap-1.5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)] focus-within:ring-2 focus-within:ring-indigo-500/25 transition">
+                    {activeChat && (
+                      <button
+                        type="button"
+                        onClick={handleNewChat}
+                        className="lg:hidden shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] mb-0.5 transition"
+                        aria-label={t.newChat}
+                        title={t.newChat}
+                      >
+                        <Plus className="w-5 h-5" />
+                      </button>
                     )}
-                    {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
-                  </button>
 
-                  {/* Send / Stop Button */}
+                    <textarea
+                      ref={textareaRef}
+                      rows={1}
+                      maxLength={4000}
+                      value={input}
+                      onChange={(e) => setInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                          e.preventDefault();
+                          void triggerSend();
+                        }
+                      }}
+                      placeholder={t.inputPlaceholder}
+                      className="flex-1 min-w-0 bg-transparent py-2 pl-1 text-[15px] leading-snug resize-none max-h-[140px] focus:outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
+                    />
+
+                    {/* Mic / Voice Button */}
+                    <button
+                      type="button"
+                      onClick={toggleVoiceInput}
+                      className={`relative shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition active:scale-95 mb-0.5 ${
+                        isListening
+                          ? 'bg-red-600 text-white'
+                          : 'hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-zinc-700 dark:text-zinc-200'
+                      }`}
+                      title={isListening ? t.stopReading : 'Voice Input'}
+                      aria-label={isListening ? t.stopReading : 'Voice Input'}
+                    >
+                      {isListening && (
+                        <span className="absolute inset-0 rounded-full border-2 border-red-500 animate-pulse-ring" />
+                      )}
+                      {isListening ? (
+                        <MicOff className="w-[18px] h-[18px]" />
+                      ) : (
+                        <Mic className="w-[18px] h-[18px]" />
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Send / Stop Circular Button (Gradient on mobile matching Reference, Solid black on desktop!) */}
                   {isGenerating ? (
                     <button
                       type="button"
                       onClick={stopGeneration}
-                      className="btn-primary shrink-0 w-11 h-11 rounded-full flex items-center justify-center"
+                      className="btn-send-gradient lg:bg-none lg:bg-zinc-900 lg:dark:bg-white lg:dark:text-black shrink-0 w-12 h-12 rounded-full flex items-center justify-center"
                       aria-label="Stop"
                     >
                       <Square className="w-4 h-4 fill-current" />
@@ -1183,36 +1280,53 @@ export default function App() {
                     <button
                       type="submit"
                       disabled={!input.trim()}
-                      className="btn-primary shrink-0 w-11 h-11 rounded-full flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed"
+                      className="btn-send-gradient lg:bg-none lg:bg-zinc-900 lg:dark:bg-white lg:dark:text-black shrink-0 w-12 h-12 rounded-full flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
                       aria-label="Send message"
                     >
-                      <Send className="w-[18px] h-[18px]" />
+                      <Send className="w-[19px] h-[19px]" />
                     </button>
                   )}
                 </form>
 
-                {/* Bottom Model Section Pill + Deep Think + Hints */}
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1">
-                  <div className="flex items-center gap-2 flex-wrap">
+                {/* Bottom Model Section Pills — matches Mobile Reference Images! */}
+                <div className="mt-2 flex items-center justify-between gap-2 px-0.5">
+                  <div className="flex items-center gap-2 min-w-0 overflow-x-auto table-scroll-wrap">
                     <button
                       type="button"
                       onClick={() => {
                         setModelSheetOpen(true);
                         void loadModels(provider);
                       }}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card hover:bg-white dark:hover:bg-zinc-800 text-xs font-semibold transition active:scale-[0.98]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card hover:bg-white dark:hover:bg-zinc-800 text-[12px] font-semibold transition active:scale-[0.98] whitespace-nowrap shrink-0"
                     >
-                      <ProviderLogo provider={provider} className="w-4 h-4 rounded shrink-0" />
-                      <span className="truncate max-w-[185px] sm:max-w-[260px]">
-                        {pillLabel}
-                      </span>
+                      <img
+                        src="./logo-mark.png"
+                        alt="Model"
+                        className="lg:hidden w-4 h-4 rounded-full object-cover shrink-0"
+                      />
+                      <ProviderLogo provider={provider} className="hidden lg:block w-4 h-4 rounded shrink-0" />
+                      <span className="lg:hidden">{APP_INFO.modelPillBrand}</span>
+                      <span className="hidden lg:inline">{pillLabel}</span>
+                      <ChevronDown className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setModelSheetOpen(true);
+                        void loadModels(provider);
+                      }}
+                      className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card text-[12px] font-semibold transition active:scale-[0.98] whitespace-nowrap shrink-0"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                      <span>{t.freeModels}</span>
                       <ChevronDown className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => updateSettings({ deepThink: !settings.deepThink })}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition ${
+                      className={`hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition shrink-0 ${
                         settings.deepThink
                           ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white'
                           : 'bg-transparent border-black/[0.08] dark:border-white/[0.1] text-zinc-600 dark:text-zinc-400 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'
@@ -1223,7 +1337,7 @@ export default function App() {
                     </button>
                   </div>
 
-                  <div className="hidden sm:flex items-center gap-3 text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <div className="hidden lg:flex items-center gap-3 text-[11px] text-zinc-500 dark:text-zinc-400 shrink-0">
                     <span>
                       {t.enterToSend} · {t.shiftEnter}
                     </span>
@@ -1231,22 +1345,18 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Persistent Developer Footer */}
-                <footer className="mt-1.5 pt-0.5 text-center text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">
+                {/* Desktop Developer Footer (Mobile shows it cleanly inside Bottom Nav Dock!) */}
+                <footer className="hidden lg:block mt-1.5 pt-0.5 text-center text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">
                   <strong className="text-zinc-800 dark:text-zinc-200">
                     {t.developedBy} {APP_INFO.developer}
                   </strong>{' '}
-                  · {APP_INFO.organization}
-                  <span className="hidden sm:inline">
-                    {' '}
-                    ·{' '}
-                    <a
-                      href={`mailto:${APP_INFO.email}`}
-                      className="hover:underline"
-                    >
-                      {APP_INFO.email}
-                    </a>
-                  </span>
+                  · {APP_INFO.organization} ·{' '}
+                  <a
+                    href={`mailto:${APP_INFO.email}`}
+                    className="hover:underline"
+                  >
+                    {APP_INFO.email}
+                  </a>
                 </footer>
               </div>
             </div>

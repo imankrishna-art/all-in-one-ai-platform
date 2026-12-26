@@ -114,42 +114,42 @@ function CodeBox({ code, lang, filename, language }: CodeBoxProps) {
 
   return (
     <div className="my-4 rounded-2xl overflow-hidden border border-slate-800/80 shadow-lg code-editor-surface">
-      <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-[#1E2534] border-b border-white/[0.08]">
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+      <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 bg-[#1E2942] border-b border-white/[0.08]">
+        <div className="flex items-center gap-2 min-w-0">
           <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs text-slate-200 font-mono-code truncate">
-            <FileCode2 className="w-3.5 h-3.5 text-slate-400 shrink-0 hidden sm:block" />
+          <span className="inline-flex items-center gap-1.5 text-[12px] text-slate-100 font-mono-code whitespace-nowrap">
+            <FileCode2 className="w-3.5 h-3.5 text-slate-300 shrink-0" />
             {displayName}
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-white/[0.16] text-slate-100 text-xs transition active:scale-95"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.1] hover:bg-white/[0.18] text-slate-100 text-[11.5px] font-medium transition active:scale-95 whitespace-nowrap"
             aria-label={t.copy}
           >
             {copied ? (
               <>
                 <Check className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="text-emerald-300 hidden sm:inline">{t.copied}</span>
+                <span className="text-emerald-300">{t.copied}</span>
               </>
             ) : (
               <>
                 <Copy className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">{t.copy}</span>
+                <span>{t.copy}</span>
               </>
             )}
           </button>
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex items-center justify-center p-1.5 rounded-lg bg-white/[0.08] hover:bg-white/[0.16] text-slate-200 transition active:scale-95"
+            className="hidden sm:inline-flex items-center justify-center p-1.5 rounded-lg bg-white/[0.08] hover:bg-white/[0.16] text-slate-200 transition active:scale-95"
             title={t.download}
             aria-label={t.download}
           >
@@ -205,8 +205,8 @@ export function MarkdownRenderer({ content, language }: MarkdownRendererProps) {
           },
           table({ children }) {
             return (
-              <div className="my-4 w-full overflow-x-auto custom-scroll rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-white/70 dark:bg-zinc-900/60">
-                <table className="w-full border-collapse text-left text-sm">
+              <div className="my-4 w-full max-w-full overflow-x-auto table-scroll-wrap custom-scroll rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-white/85 dark:bg-zinc-900/65">
+                <table className="border-collapse text-left text-[13px] sm:text-sm">
                   {children}
                 </table>
               </div>
